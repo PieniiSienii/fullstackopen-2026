@@ -15,7 +15,7 @@ const App = () => {
   const [notification, setNotification] = useState(null)
   const [notificationType, setNotificationType] = useState(null)
 
-  const filterPersons = persons.filter(person => 
+  const filterPersons = persons.filter(person =>
     person.name.toLowerCase()
     .includes(filter.toLowerCase())
   )
@@ -33,7 +33,7 @@ const App = () => {
   const addContact = (event) => {
     event.preventDefault()
     const nameExists = persons.find(person => person.name === newName)
-    
+
     if (nameExists) {
       if (nameExists.number !== newNumber) {
         const shouldUpdate = confirm(
@@ -62,7 +62,7 @@ const App = () => {
       }
       else {
         alert(`${newName} already added to phonebook`)
-        return 
+        return
       }
     }
     else {
@@ -75,6 +75,11 @@ const App = () => {
         setNewNumber('')
         setNotification(`${newName} added succesfully!`)
         setNotificationType('added')
+        setTimeout(() => setNotification(null), 5000)
+      })
+      .catch(error => {
+        setNotification(error.response.data.error)
+        setNotificationType('error')
         setTimeout(() => setNotification(null), 5000)
       })
     }
